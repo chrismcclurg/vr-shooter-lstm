@@ -1,0 +1,16 @@
+[dependency-groups]
+# Versions the results were checked with (Python 3.12). Needs pip 25.1 or newer.
+all = [
+    "torch==2.5.1",
+    "numpy==2.5.5",
+    "pandas==3.1.2",
+    "scipy==1.18.1",
+    "scikit-learn==1.10.0",
+    "pyyaml==6.0.4",
+    "pytest==9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+addopts = "-p no:cacheprovider"

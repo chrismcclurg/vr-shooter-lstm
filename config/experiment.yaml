@@ -1,0 +1,32 @@
+dt: 0.5                    # seconds per sample
+horizons: [10, 20, 40]     # prediction steps (5, 10, 20 s)
+folds: 5
+split_seed: 42
+history_window: 10         # samples averaged by the CV, CA and CT-a baselines
+
+# From overlaying the maps on the real buildings. (Unity itself uses a nominal 1 unit = 1 ft.)
+units_per_ft: {participants: 0.678, parkland: 0.938}
+units_per_m: {participants: 2.22438, parkland: 3.07743}
+
+# Fixed-speed closest-target baseline
+ct_speed_published: {participants: 6.577, parkland: 3.723}   # map units/s, as published
+ct_speed_ft_s: {participants: 4.459, parkland: 3.492}        # intended speeds, ft/s
+
+inputs:
+  # "rescaled": a wall crop running off the map is rescaled, as in the published inputs
+  # (reproduces the published results). "binary": off-map cells are simply empty.
+  off_map_walls: rescaled
+
+train:
+  batch_size: 64
+  epochs: 200
+  learning_rate: 0.001
+  early_stop_patience: 15
+  lr_patience: 5
+
+# Highlighted rows of Table D.1: encoder dropout, decoder dropout, L2 (keys are model names)
+models:
+  ba: {enc_dropout: 0.2, dec_dropout: 0.5, l2: 0.001}
+  dd: {enc_dropout: 0.4, dec_dropout: 0.3, l2: 0.001}
+  ro: {enc_dropout: 0.3, dec_dropout: 0.3, l2: 0.005}
+  st: {enc_dropout: 0.4, dec_dropout: 0.3, l2: 0.001}
