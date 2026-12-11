@@ -2,7 +2,7 @@
 
 Shooter trajectory prediction from VR data (dissertation Chapter 4): five heuristic baselines and four
 LSTM encoder-decoders (BA, RO, DD, ST), tested on 60 VR participants and the Parkland reconstruction.
-Self-contained: raw data, trained weights and code are all here. Written in PyTorch; the original
+The code and raw data are in git; the trained weights are not. Written in PyTorch; the original
 Keras weights were converted to PyTorch and checked (see `weights/README.md`).
 
 ## Setup
@@ -91,7 +91,7 @@ better than either (improvement of 19-38% over the corrected baseline), so the i
 |---|---|
 | `src/` | the code: one flat set of modules, run as scripts |
 | `config/` | settings and the published tables to compare against |
-| `data/` | participants, Parkland, maps, ETH/UCY pedestrians (not in git) |
+| `data/` | participants, Parkland, maps, ETH/UCY pedestrians |
 | `weights/` | PyTorch weights (not in git) |
 | `results/` | evaluation output (not in git) |
 | `tests/` | unit tests, including exact comparison with the original input code |
