@@ -1,6 +1,6 @@
 # data/
 
-Not in git. Everything the code needs is here; nothing is read from outside this repository.
+Everything the code needs is here; nothing is read from outside this repository.
 
 | Folder | Contents |
 |---|---|

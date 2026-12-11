@@ -2,8 +2,7 @@
 __pycache__/
 *.pyc
 # large or generated, but keep each folder's README
-data/*
-!data/README.md
+data/cache/
 weights/*
 !weights/README.md
 results/*
