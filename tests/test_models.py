@@ -1,8 +1,8 @@
 """Model tests that need no data or weights."""
 import torch
 
-from settings import CFG
 from models import BUILDERS, Autoencoder, Encoder, KerasLSTM, build, stack_loss
+from settings import CFG
 
 SHAPES = {"ba": [2], "dd": [2, 64, 72], "ro": [2, 441, 400, 400, 400, 400], "st": [2, 256]}
 

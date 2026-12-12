@@ -5,11 +5,11 @@ import unittest
 import numpy as np
 import pandas as pd
 
-from settings import ROOT
 from baselines import no_movement
 from data import episodes, split
 from evaluate import errors, times
 from inputs import ro_inputs, sectors, wall_grids
+from settings import ROOT
 
 
 class Pipeline(unittest.TestCase):

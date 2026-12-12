@@ -14,10 +14,10 @@ import pandas as pd
 import torch
 from scipy import stats
 
-from settings import CFG, ROOT, device
 from baselines import BASELINES
 from data import episodes, split
 from models import build
+from settings import CFG, ROOT, device
 from states import streams
 
 KEYS = ["set", "model", "horizon_s"]

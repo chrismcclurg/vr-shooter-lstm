@@ -47,6 +47,7 @@ bash scripts/run.sh                      # tests, retrain everything (many hours
 Or the individual steps:
 
 ```bash
+ruff check                               # lint (rules in pyproject.toml)
 pytest                                   # 33 tests, ~30 s
 python src/evaluate.py                   # published weights vs published tables (~10 min)
 python src/train.py                      # retrain everything from raw data

@@ -3,8 +3,8 @@
 import numpy as np
 import pytest
 
-import reference_inputs as ref
 import inputs as new
+import reference_inputs as ref
 from data import episodes
 
 CASES = [("participants", 0), ("participants", 33), ("parkland", 0)]
