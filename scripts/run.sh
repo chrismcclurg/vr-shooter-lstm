@@ -8,7 +8,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 export PYTHONUNBUFFERED=1
 
-rm -rf data/cache                       # never reuse inputs derived from older weights
+rm -rf cache                            # never reuse inputs derived from older weights
 python -m pytest -q
 
 mkdir -p results/retrain

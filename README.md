@@ -2,7 +2,7 @@
 
 Shooter trajectory prediction from VR data (dissertation Chapter 4): five heuristic baselines and four
 LSTM encoder-decoders (BA, RO, DD, ST), tested on 60 VR participants and the Parkland reconstruction.
-The code and raw data are in git; the trained weights are not. Written in PyTorch; the original
+The data is in a separate repository (see [Data](#data)); the trained weights are not in git. Written in PyTorch; the original
 Keras weights were converted to PyTorch and checked (see `weights/README.md`).
 
 ## Setup
@@ -18,6 +18,23 @@ pip install --group all --extra-index-url https://download.pytorch.org/whl/cu121
 
 Dependencies are listed in `pyproject.toml`. `--extra-index-url` selects the CUDA 12.1 build of PyTorch;
 leave it off on a machine without an NVIDIA GPU.
+
+## Data
+
+The data is in [vr-shooter-data](https://github.com/chrismcclurg/vr-shooter-data). Clone it next to
+this repository:
+
+```bash
+git clone https://github.com/chrismcclurg/vr-shooter-data ../vr-shooter-data
+```
+
+To keep it somewhere else, set `VR_SHOOTER_DATA` to its `data/` folder.
+
+The code reads the `2023_no-robot`, `2024_no-robot` and `2018_parkland-reconstruction` trajectories,
+the Columbine and Parkland maps and the pedestrian tracks.
+
+The shared data marks Parkland rooms 108, 118 and 128 as accessible, which the dissertation runs did
+not. This moves the Parkland ST-LSTM errors by under 0.5% and changes no significance test.
 
 ## Running
 
@@ -91,7 +108,6 @@ better than either (improvement of 19-38% over the corrected baseline), so the i
 |---|---|
 | `src/` | the code: one flat set of modules, run as scripts |
 | `config/` | settings and the published tables to compare against |
-| `data/` | participants, Parkland, maps, ETH/UCY pedestrians |
 | `weights/` | PyTorch weights (not in git) |
 | `results/` | evaluation output (not in git) |
 | `tests/` | unit tests, including exact comparison with the original input code |
