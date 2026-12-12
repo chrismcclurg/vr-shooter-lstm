@@ -2,10 +2,10 @@
 import numpy as np
 import torch
 
-from settings import ROOT, device
 from data import cached, episodes
 from inputs import ro_inputs, sectors, stack_grids, wall_grids
 from models import Encoder
+from settings import ROOT, device
 
 
 def _encoder(kind, horizon, weights):

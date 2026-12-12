@@ -8,9 +8,22 @@ all = [
     "scikit-learn==1.10.0",
     "pyyaml==6.0.4",
     "pytest==9.2.0",
+    "ruff==0.17.7",
 ]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src", "tests"]
 addopts = "-p no:cacheprovider"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = [
+    "E402",  # scripts set sys.dont_write_bytecode before importing
+    "B905",  # zip() without strict=
+]

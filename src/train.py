@@ -14,10 +14,10 @@ import torch
 import torch.nn.functional as F
 from sklearn.model_selection import train_test_split
 
-from settings import CFG, DATA, ROOT, device
 from data import SCENES, episodes, pedestrian_tracks, split
 from inputs import stack_grids, wall_grids
 from models import Autoencoder, build, stack_loss
+from settings import CFG, DATA, ROOT, device
 from states import streams
 
 OUT = ROOT / "results" / "retrain" / "weights"
@@ -41,7 +41,7 @@ def fit(model, train, val, loss_fn, *, lr, epochs, patience, lr_patience, min_lr
         min_lr=min_lr)
     rng = np.random.default_rng(seed)
     best, best_state, wait, history = float("inf"), None, 0, []
-    for epoch in range(epochs):
+    for _ in range(epochs):
         model.train()
         for x, y in train.batches(rng):
             loss = loss_fn(model(*x), y).mean() + model.penalty()

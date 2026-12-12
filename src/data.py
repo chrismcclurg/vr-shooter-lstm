@@ -99,7 +99,10 @@ def split(fold):
     order = list(range(60))
     np.random.RandomState(CFG["split_seed"]).shuffle(order)
     size = 60 // CFG["folds"]
-    part = lambda k: order[size * k:size * (k + 1)]
+
+    def part(k):
+        return order[size * k:size * (k + 1)]
+
     val = (fold + 1) % CFG["folds"]
     train = [order[i] for i in range(60) if i // size not in (fold, val)]
     return train, part(val), part(fold)
