@@ -14,7 +14,7 @@ import torch
 import torch.nn.functional as F
 from sklearn.model_selection import train_test_split
 
-from settings import CFG, ROOT, device
+from settings import CFG, DATA, ROOT, device
 from data import SCENES, episodes, pedestrian_tracks, split
 from inputs import stack_grids, wall_grids
 from models import Autoencoder, build, stack_loss
@@ -92,7 +92,7 @@ def pedestrian_batches(horizon, held_out, size):
     tracks = []
     for scene in SCENES:
         if scene != SCENES[held_out]:
-            for path in sorted((ROOT / "data" / "pedestrian" / scene).glob("*/*.txt")):
+            for path in sorted((DATA / "pedestrian" / scene).glob("*/*.txt")):
                 tracks += pedestrian_tracks(path)
     train, val = train_test_split(tracks, test_size=0.2, random_state=42)
 

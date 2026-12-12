@@ -4,11 +4,15 @@ import pickle
 import numpy as np
 import pandas as pd
 
-from settings import CFG, ROOT
+from settings import CFG, DATA, ROOT
 
 SCENES = ["eth", "hotel", "univ", "zara1", "zara2"]
 
 FLOORS = {"columbine": 2, "parkland": 3}
+
+# trajectory folders of each dataset, in participant order
+DATASETS = {"participants": ["2023_no-robot", "2024_no-robot"],
+            "parkland": ["2018_parkland-reconstruction"]}
 
 
 def floor_of(z, location):
@@ -17,8 +21,8 @@ def floor_of(z, location):
 
 
 def cached(name, build):
-    """Pickle cache for derived data, under data/cache/ (safe to delete)."""
-    path = ROOT / "data" / "cache" / f"{name}.pkl"
+    """Pickle cache for derived data, under cache/ (safe to delete)."""
+    path = ROOT / "cache" / f"{name}.pkl"
     if path.exists():
         with open(path, "rb") as f:
             return pickle.load(f)
@@ -54,16 +58,18 @@ def _episode(folder, location):
 
 def episodes(dataset):
     """dataset: 'participants' (60 subjects, in the original order) or 'parkland' (1)."""
-    folders = sorted((ROOT / "data" / dataset).glob("P*"))
+    folders = [f for group in DATASETS[dataset]
+               for f in sorted((DATA / "trajectories" / group).glob("P*"))]
     location = "parkland" if dataset == "parkland" else "columbine"
     return cached(f"episodes_{dataset}", lambda: [
-        dict(_episode(f, location), name=f.name, location=location) for f in folders])
+        dict(_episode(f, location), name=f"P{i:02d}", location=location)
+        for i, f in enumerate(folders)])
 
 
 def maps(location):
     """(walls, access): {floor: grid}. walls is 1 on a wall (uint8); access is 1 where the shooter
     could not be (int64, as in the published inputs: a crop running off the map is rescaled)."""
-    base = ROOT / "data" / "maps" / location
+    base = DATA / "maps" / location
     table = pd.read_csv(base / "def.csv")
     open_nodes = list(table[table["access"] == 1]["node"])
     walls, access = {}, {}
