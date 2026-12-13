@@ -66,8 +66,7 @@ Computed here from raw data, against the dissertation tables (`results/published
 | BA, RO, DD, ST and pedestrian-trained BA, participants | within 0.6%, except DD-LSTM at 20 s (1.2%) |
 | Same, Parkland | within 0.25%, except RO-LSTM (-3.6% to +5.4%) |
 
-The Parkland RO-LSTM weights here may not be those behind the published table; a newer set
-(January 2026) exists in OneDrive but could not be copied.
+The Parkland RO-LSTM weights here may not be those behind the published table.
 
 ## Findings from the reproduction
 
@@ -118,6 +117,23 @@ better than either (improvement of 19-38% over the corrected baseline), so the i
 
 A live prediction server. The server that ran the robot study has not been found, and the older copy
 does not run.
+
+## Citation
+
+If you use this code, please cite:
+
+```bibtex
+@article{mcclurg2026movement,
+  title={Developing shooter movement models from virtual reality simulation},
+  author={McClurg, Christopher A. and Wagner, Alan R.},
+  journal={SIMULATION},
+  volume={102},
+  number={11},
+  pages={755--778},
+  year={2026},
+  doi={10.1177/00375497261451740}
+}
+```
 
 ## License
 
