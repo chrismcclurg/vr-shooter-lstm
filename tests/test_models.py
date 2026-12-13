@@ -1,7 +1,7 @@
 """Model tests that need no data or weights."""
 import torch
 
-from models import BUILDERS, Autoencoder, Encoder, KerasLSTM, build, stack_loss
+from models import BUILDERS, Autoencoder, Encoder, SharedMaskLSTM, build, stack_loss
 from settings import CFG
 
 SHAPES = {"ba": [2], "dd": [2, 64, 72], "ro": [2, 441, 400, 400, 400, 400], "st": [2, 256]}
@@ -9,7 +9,7 @@ SHAPES = {"ba": [2], "dd": [2, 64, 72], "ro": [2, 441, 400, 400, 400, 400], "st"
 
 def test_manual_lstm_loop_matches_cudnn_path():
     torch.manual_seed(0)
-    lstm = KerasLSTM(5, 7).eval()
+    lstm = SharedMaskLSTM(5, 7).eval()
     x = torch.randn(3, 11, 5)
     fast, (h1, c1) = lstm(x)
     slow, (h2, c2) = lstm(x, force_manual=True)

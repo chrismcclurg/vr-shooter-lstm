@@ -4,7 +4,7 @@ Port details that matter for equivalence with the published weights:
   * LSTM gate order (input, forget, cell, output) is the same in both libraries; Keras has one
     bias vector, stored here in `bias_ih` with `bias_hh` zero.
   * Keras LSTM dropout masks are drawn once per sequence and shared across time steps, and the
-    recurrent mask is applied to the previous hidden state. `KerasLSTM` reproduces both.
+    recurrent mask is applied to the previous hidden state. `SharedMaskLSTM` reproduces both.
   * Keras adds L1/L2 weight penalties to the loss; `penalty()` does the same.
   * BatchNorm: Keras momentum 0.6 / epsilon 1e-3  <->  PyTorch momentum 0.4 / eps 1e-3.
   * Keras "same" padding is asymmetric for stride 2; `SameConv` reproduces it.
@@ -16,7 +16,7 @@ from torch import nn
 L1_DENSE = 1e-6
 
 
-class KerasLSTM(nn.Module):
+class SharedMaskLSTM(nn.Module):
     def __init__(self, inputs, hidden, l2=0.0, dropout=0.0, recurrent_dropout=0.0):
         super().__init__()
         self.hidden, self.l2 = hidden, l2
@@ -97,9 +97,9 @@ class BA(Model):
     def __init__(self, horizon, hp):
         super().__init__()
         self.horizon = horizon
-        self.encoder = KerasLSTM(2, 32, hp["l2"])
+        self.encoder = SharedMaskLSTM(2, 32, hp["l2"])
         self.drop = nn.Dropout(hp["enc_dropout"])
-        self.decoder = KerasLSTM(32, 512, hp["l2"], hp["dec_dropout"], 0.2)
+        self.decoder = SharedMaskLSTM(32, 512, hp["l2"], hp["dec_dropout"], 0.2)
         self.head = Head()
 
     def forward(self, velocity):
@@ -115,11 +115,11 @@ class DD(Model):
         self.horizon = horizon
         l2, drop = hp["l2"], hp["enc_dropout"]
         self.pg_fc = L1Linear(72, 128)
-        self.ve = KerasLSTM(2, 32, l2)
-        self.og = KerasLSTM(64, 256, l2)
-        self.pg = KerasLSTM(128, 128, l2)
+        self.ve = SharedMaskLSTM(2, 32, l2)
+        self.og = SharedMaskLSTM(64, 256, l2)
+        self.pg = SharedMaskLSTM(128, 128, l2)
         self.drop, self.bn, self.ctx_drop = nn.Dropout(drop), batch_norm(416), nn.Dropout(0.3)
-        self.decoder = KerasLSTM(416, 512, l2, hp["dec_dropout"], 0.2)
+        self.decoder = SharedMaskLSTM(416, 512, l2, hp["dec_dropout"], 0.2)
         self.head = Head()
 
     def forward(self, velocity, occupancy, pedestrians):
@@ -137,10 +137,10 @@ class RO(Model):
         self.horizon = horizon
         l2 = hp["l2"]
         self.encoders = nn.ModuleList(
-            [KerasLSTM(n, 64, l2, hp["enc_dropout"]) for n in (2, 441, 400, 400, 400, 400)])
+            [SharedMaskLSTM(n, 64, l2, hp["enc_dropout"]) for n in (2, 441, 400, 400, 400, 400)])
         self.bn_h, self.bn_c = batch_norm(384), batch_norm(384)
         self.proj_h, self.proj_c = L1Linear(384, 256), L1Linear(384, 256)
-        self.decoder = KerasLSTM(256, 256, l2, hp["dec_dropout"])
+        self.decoder = SharedMaskLSTM(256, 256, l2, hp["dec_dropout"])
         self.out = L1Linear(256, 2)
 
     def forward(self, *streams):
@@ -157,9 +157,9 @@ class ST(Model):
         super().__init__()
         self.horizon = horizon
         l2 = hp["l2"]
-        self.ve, self.lat = KerasLSTM(2, 64, l2), KerasLSTM(256, 256, l2)
+        self.ve, self.lat = SharedMaskLSTM(2, 64, l2), SharedMaskLSTM(256, 256, l2)
         self.drop, self.bn, self.ctx_drop = nn.Dropout(hp["enc_dropout"]), batch_norm(320), nn.Dropout(0.3)
-        self.decoder = KerasLSTM(320, 512, 0.0, hp["dec_dropout"], 0.2)   # no L2 on this decoder
+        self.decoder = SharedMaskLSTM(320, 512, 0.0, hp["dec_dropout"], 0.2)   # no L2 on this decoder
         self.head = Head()
 
     def forward(self, velocity, latent):
