@@ -118,3 +118,7 @@ better than either (improvement of 19-38% over the corrected baseline), so the i
 
 A live prediction server. The server that ran the robot study has not been found, and the older copy
 does not run.
+
+## License
+
+This project is licensed under the MIT License. See the LICENSE file for details.
